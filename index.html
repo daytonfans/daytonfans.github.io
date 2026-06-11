@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dayton Industrial Fans | Industrial Grade Fans</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --text: #1a1a1a;
+    --muted: #555;
+    --light-bg: #f7f8fa;
+    --border: #e2e6ea;
+    --accent: #1a56a0;
+    --accent-light: #eaf1fb;
+    --tag-bg: #eef2f7;
+    --tag-text: #2c4a6e;
+    --divider: #dde3ec;
+    --heading: #111827;
+    --nav-bg: #0f2a4a;
+    --nav-text: #e8eef5;
+    --badge-bg: #e8f0fb;
+    --badge-text: #1a4a8a;
+    --flow-bg: #f0f4fb;
+    --flow-border: #c5d5ea;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--nav-bg);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .nav-brand {
+    color: #fff;
+    font-weight: 700;
+    font-size: .95rem;
+    letter-spacing: .2px;
+  }
+  .nav-brand span { color: #7eb3f0; }
+  .nav-link {
+    color: var(--nav-text);
+    font-size: .82rem;
+    opacity: .75;
+    transition: opacity .15s;
+  }
+  .nav-link:hover { opacity: 1; text-decoration: none; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--nav-bg);
+    color: #fff;
+    padding: 64px 32px 60px;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #7eb3f0;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: 2.15rem;
+    font-weight: 800;
+    line-height: 1.22;
+    color: #fff;
+    max-width: 700px;
+    margin: 0 auto 18px;
+    letter-spacing: -.3px;
+  }
+  .hero p {
+    font-size: 1rem;
+    color: #a8c4e0;
+    max-width: 620px;
+    margin: 0 auto 32px;
+    line-height: 1.75;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: 11px 22px;
+    border-radius: 6px;
+    font-size: .88rem;
+    font-weight: 600;
+    transition: opacity .15s;
+  }
+  .btn:hover { opacity: .88; text-decoration: none; }
+  .btn-solid { background: #2a72c8; color: #fff; }
+  .btn-ghost { border: 1.5px solid rgba(255,255,255,.35); color: #fff; }
+
+  /* ── WHY CARDS ── */
+  .why-strip {
+    background: var(--light-bg);
+    border-bottom: 1px solid var(--divider);
+    padding: 32px 32px;
+  }
+  .why-grid {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .why-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 18px;
+  }
+  .why-label {
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .why-item h4 {
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: 5px;
+  }
+  .why-item p {
+    font-size: .82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── SECTIONS ── */
+  .section { padding: 64px 32px; }
+  .section-alt { background: var(--light-bg); }
+  .section-inner { max-width: 960px; margin: 0 auto; }
+
+  .section-label {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .section h2 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--heading);
+    margin-bottom: 10px;
+    letter-spacing: -.2px;
+  }
+  .section-intro {
+    font-size: .93rem;
+    color: var(--muted);
+    max-width: 620px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  /* ── APPLICATION CARDS ── */
+  .app-list { display: flex; flex-direction: column; gap: 1px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .app-row {
+    background: #fff;
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    align-items: start;
+    gap: 18px;
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--divider);
+    transition: background .15s;
+  }
+  .app-row:last-child { border-bottom: none; }
+  .app-row:hover { background: #fafcff; }
+  .app-emoji {
+    font-size: 1.7rem;
+    line-height: 1;
+    padding-top: 3px;
+  }
+  .app-row h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: 5px;
+  }
+  .app-row p {
+    font-size: .86rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .app-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 200px;
+    justify-content: flex-end;
+    padding-top: 2px;
+  }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: .73rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* ── FAN FAMILIES ── */
+  .fan-list { display: flex; flex-direction: column; gap: 24px; }
+  .fan-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .fan-card-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px 18px;
+    border-bottom: 1px solid var(--divider);
+  }
+  .fan-badge {
+    background: var(--badge-bg);
+    color: var(--badge-text);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .fan-card h3 {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--heading);
+    margin-bottom: 2px;
+  }
+  .fan-card .fan-sub {
+    font-size: .8rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .fan-card-body {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 0;
+  }
+  .fan-desc {
+    padding: 20px 24px;
+    border-right: 1px solid var(--divider);
+  }
+  .fan-desc p {
+    font-size: .88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+  .fan-desc p:last-child { margin-bottom: 0; }
+  .fan-specs {
+    padding: 20px 22px;
+  }
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--divider);
+    font-size: .82rem;
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .sk { color: var(--muted); }
+  .sv { color: var(--heading); font-weight: 600; text-align: right; max-width: 140px; }
+
+  /* ── AIRFLOW DIAGRAM ── */
+  .flow-diagram {
+    display: grid;
+    grid-template-columns: 1fr 36px 1fr 36px 1fr;
+    align-items: center;
+    gap: 0;
+    margin: 32px 0;
+  }
+  .flow-box {
+    background: var(--flow-bg);
+    border: 1px solid var(--flow-border);
+    border-radius: 10px;
+    padding: 22px 20px;
+    text-align: center;
+  }
+  .flow-box .flow-step {
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 7px;
+  }
+  .flow-box h4 {
+    font-size: .97rem;
+    font-weight: 800;
+    color: var(--heading);
+    margin-bottom: 5px;
+  }
+  .flow-box p {
+    font-size: .8rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .flow-arrow {
+    text-align: center;
+    font-size: 1.5rem;
+    color: var(--accent);
+    opacity: .5;
+  }
+
+  /* ── SELECTION PARAMS ── */
+  .params-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .param-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .param-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+  .param-item strong {
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--heading);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .param-item p {
+    font-size: .83rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── CERTS ── */
+  .cert-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .cert-chip {
+    background: var(--badge-bg);
+    color: var(--badge-text);
+    font-size: .8rem;
+    font-weight: 700;
+    padding: 7px 16px;
+    border-radius: 6px;
+    border: 1px solid #c5d8f0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--nav-bg);
+    color: #7a9ec2;
+    padding: 28px 32px;
+    font-size: .8rem;
+    text-align: center;
+    line-height: 1.8;
+  }
+  footer a { color: #7eb3f0; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 740px) {
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .app-row { grid-template-columns: 44px 1fr; }
+    .app-tags { display: none; }
+    .fan-card-body { grid-template-columns: 1fr; }
+    .fan-desc { border-right: none; border-bottom: 1px solid var(--divider); }
+    .params-grid { grid-template-columns: 1fr; }
+    .flow-diagram { grid-template-columns: 1fr; gap: 8px; }
+    .flow-arrow { transform: rotate(90deg); }
+    .hero h1 { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Dayton <span>Industrial Fans</span></span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Proven American-Made Fans for Demanding Environments</div>
+  <h1>Dayton Industrial Fans For Garage And Workshops</h1>
+  <p>Our Dayton industrial fans deliver proven airflow, making them a trusted choice for commercial and industrial environments across America. From heat and fumes to dust and ventilation, each unit is engineered for high performance and reliable operation with consistent output. Built for real-world conditions, our electric fan designs combine durable, heavy-duty materials for rigid construction, precision components, and proven reliability for long service life, with readily available components supporting garages, workshops, and industrial environments without compromise.</p>
+
+  <div class="hero-actions">
+    <a href="https://daytonfansco.com/" class="btn btn-solid cta-button">CHECK DAYTON FANS</a>   
+    <a href="#applications" class="btn btn-ghost">Explore Industrial Applications</a>
+    <a href="#fan-families" class="btn btn-ghost">Review Fan Families</a>
+  </div>
+</div>
+
+<!-- WHY STRIP -->
+<div class="why-strip">
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-label">Performance</div>
+      <h4>AMCA-Certified CFM</h4>
+      <p>Airflow and sound ratings are tested in accordance with AMCA delivering fan curves for reliable systems.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-label">Coverage</div>
+      <h4>Different Configurations</h4>
+      <p>Centrifugal, tubeaxial, vaneaxial, propeller, roof exhaust, explosion-proof, and blower models spanning 800 minimum to 100,000+ CFM.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-label">Safety</div>
+      <h4>UL, cUL, and CSA Listed</h4>
+      <p>UL-listed motors, OSHA-compliant guards, and Class I, Division 1 explosion-proof options for hazardous-location compliance.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-label">Continuity</div>
+      <h4>Continuous-Duty Rated</h4>
+      <p>Heavy-gauge galvanized steel construction, die-cast aluminum blades, sealed bearings, and Class F insulation engineered for 24/7 operation.</p>
+    </div>
+  </div>
+</div>
+
+<!-- APPLICATIONS -->
+<div class="section" id="applications">
+  <div class="section-inner">
+    <div class="section-label">Industrial Applications</div>
+    <h2>Where Dayton Industrial Fans Are Specified</h2>
+    <p class="section-intro">Dayton fan family is based on heat load, contaminant profile, static pressure requirements, and specific objectives related to demanding workloads, process control, or regulatory compliance. These are the primary industrial factors that determine system selection.</p>
+
+    <div class="app-list">
+
+      <div class="app-row">
+        <div class="app-emoji">🏭</div>
+        <div>
+          <h3>Manufacturing Plants &amp; Production Floors</h3>
+          <p>Assembly lines, presses, conveyors, and packaging stations generate heat, oil mist, and weld fume. Fans serve three roles simultaneously: ambient heat removal from machinery, dilution ventilation for worker exposure control, and point-source exhaust from specific contaminant zones.</p>
+        </div>
+        <div class="app-tags">
+          <span class="tag">Heat Removal</span>
+          <span class="tag">Process Exhaust</span>
+          <span class="tag">Dilution Ventilation</span>
+        </div>
+      </div>
+
+      <div class="app-row">
+        <div class="app-emoji">🏗️</div>
+        <div>
+          <h3>Warehousing &amp; Distribution Centers</h3>
+          <p>Wide-span high-bay buildings with dock doors require large-volume, low-resistance airflow. Thermal stratification in ceilings above 20 feet drives up heating costs in winter and creates heat stress in summer. Large-diameter propeller fans and HVLS ceiling units de-stratify the air column efficiently.</p>
+        </div>
+        <div class="app-tags">
+          <span class="tag">De-Stratification</span>
+          <span class="tag">Dock Pressure</span>
+          <span class="tag">High-Bay Airflow</span>
+        </div>
+      </div>
+
+      <div class="app-row">
+        <div class="app-emoji">🧪</div>
+        <div>
+          <h3>Chemical &amp; Petrochemical Facilities</h3>
+          <p>Flammable vapors and gases present in processing areas, tank farms, and solvent storage mandate explosion-proof fan construction classified to NEC Article 500 Class I, Division 1. Spark-resistant alloy construction, totally enclosed explosion-proof motors, and FRP housings for corrosive vapors are non-negotiable requirements.</p>
+        </div>
+        <div class="app-tags">
+          <span class="tag">Explosion-Proof</span>
+          <span class="tag">Corrosive Vapor</span>
+          <span class="tag">Class I Div. 1</span>
+        </div>
+      </div>
+
+      <div class="app-row">
+        <div class="app-emoji">🚗</div>
+        <div>
+          <h3>Automotive &amp; Metal Fabrication</h3>
+          <p>Welding cells produce hexavalent chromium and manganese fume; grinding stations release respirable metal dust; paint prep areas introduce solvent vapors. Each source requires either point-capture exhaust ducted to a centrifugal fan, or explosion-proof dilution ventilation to maintain concentrations below OSHA PELs and ACGIH TLVs.</p>
+        </div>
+        <div class="app-tags">
+          <span class="tag">Weld Fume</span>
+          <span class="tag">Dust Extraction</span>
+          <span class="tag">Paint Booth</span>
+        </div>
+      </div>
+
+      <div class="app-row">
+        <div class="app-emoji">🥫</div>
+        <div>
+          <h3>Food &amp; Beverage Processing</h3>
+          <p>Wash-down zones, bottling lines, and prep rooms require fans with sealed bearings, stainless-compatible housings, and corrosion-resistant coatings that withstand regular sanitizing. Humidity management and heat removal from cooking or pasteurization equipment are primary objectives.</p>
+        </div>
+        <div class="app-tags">
+          <span class="tag">Wash-Down Rated</span>
+          <span class="tag">Humidity Control</span>
+          <span class="tag">Roof Exhaust</span>
+        </div>
+      </div>
+
+      <div class="app-row">
+        <div class="app-emoji">🌾</div>
+        <div>
+          <h3>Agriculture &amp; Grain Handling</h3>
+          <p>Grain dust is classified as a Class II combustible dust hazard under NEC Article 502. Explosion-proof fans are required in grain elevators, dryer structures, and enclosed storage facilities. Beyond safety compliance, centrifugal and propeller fans are used for grain aeration, drying airflow, and greenhouse climate control, as well as other applications requiring continuous, seasonal operation under variable load conditions.</p>
+        </div>
+        <div class="app-tags">
+          <span class="tag">Grain Aeration</span>
+          <span class="tag">Class II Dust</span>
+          <span class="tag">Drying Airflow</span>
+        </div>
+      </div>
+
+      <div class="app-row">
+        <div class="app-emoji">⚡</div>
+        <div>
+          <h3>Power Generation &amp; Utilities</h3>
+          <p>Turbine rooms, switchgear buildings, and auxiliary power structures require continuous-duty fans with high service factors, vibration-resistant construction, and thermal tolerance for elevated ambient temperatures. Vaneaxial units serve long duct runs in plant structures; centrifugal fans handle forced-cooling loops; roof exhaust units discharge heat from transformer and UPS enclosures.</p>
+        </div>
+        <div class="app-tags">
+          <span class="tag">Continuous Duty</span>
+          <span class="tag">Thermal Management</span>
+          <span class="tag">High Service Factor</span>
+        </div>
+      </div>
+
+      <div class="app-row">
+        <div class="app-emoji">🔩</div>
+        <div>
+          <h3>Confined Space &amp; Maintenance Operations</h3>
+          <p>Mechanical ventilation with OSHA 29 CFR 1910.146 permit-required confined space entry before personnel enter tanks, vessels, sewers, or enclosed pits. Dayton confined space blowers supply fresh air via flexible sleeve ducting directly to the work zone. The same portable units serve maintenance shutdowns for localized cooling, drying after washdowns, and temporary ventilation during construction or renovation phases.</p>
+        </div>
+        <div class="app-tags">
+          <span class="tag">OSHA 1910.146</span>
+          <span class="tag">Fresh Air Supply</span>
+          <span class="tag">Maintenance Support</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FAN FAMILIES -->
+<div class="section section-alt" id="fan-families">
+  <div class="section-inner">
+    <div class="section-label">Fan Families for Professional Buyers</div>
+    <h2>Dayton Industrial Fan Types By Function</h2>
+    <p class="section-intro">Each Dayton fan family solves a different air-handling problem. Selection by function, not by catalog number, is how engineers and procurement teams avoid under-specified or over-sized installations. Every family below carries AMCA-certified performance data.</p>
+
+    <div class="fan-list">
+
+      <div class="fan-card">
+        <div class="fan-card-head">
+          <div>
+            <h3>Centrifugal Fans</h3>
+            <div class="fan-sub">Belt drive &amp; direct drive, backward-inclined, airfoil, forward-curved, radial blade</div>
+          </div>
+          <span class="fan-badge">High Pressure</span>
+        </div>
+        <div class="fan-card-body">
+          <div class="fan-desc">
+            <p>Centrifugal fans draw air radially into a rotating impeller and discharge it at 90°. This geometry allows them to work against significant static pressure, duct friction, filters, louvres, and dampers without stalling. They are the correct choice wherever a duct system exists.</p>
+            <p>Backward-inclined and airfoil wheels deliver the highest efficiency and are preferred for clean-air filtration and general exhaust. Radial blade wheels tolerate dust-laden and abrasive air streams that would erode a thinner BI blade. Forward-curved wheels serve medium-pressure HVAC supply where compact sizing matters.</p>
+            <p><strong>Typical use:</strong> Dust collection systems, process exhaust, filtration loops, pneumatic conveying, drying ovens, fume scrubber inlet fans.</p>
+          </div>
+          <div class="fan-specs">
+            <div class="spec-row"><span class="sk">Airflow range</span><span class="sv">800 – 100,000+ CFM</span></div>
+            <div class="spec-row"><span class="sk">Static pressure</span><span class="sv">Up to 10"+ WG</span></div>
+            <div class="spec-row"><span class="sk">Drive options</span><span class="sv">Belt or direct drive</span></div>
+            <div class="spec-row"><span class="sk">Blade types</span><span class="sv">BI, Airfoil, FC, Radial</span></div>
+            <div class="spec-row"><span class="sk">Hazardous loc.</span><span class="sv">Available</span></div>
+            <div class="spec-row"><span class="sk">Common fit</span><span class="sv">Manufacturing, process areas</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fan-card">
+        <div class="fan-card-head">
+          <div>
+            <h3>Tubeaxial Fans</h3>
+            <div class="fan-sub">Inline duct installation corrosive vapour FRP variant available</div>
+          </div>
+          <span class="fan-badge">Inline Ducted</span>
+        </div>
+        <div class="fan-card-body">
+          <div class="fan-desc">
+            <p>Tubeaxial fans enclose a propeller and motor inside a cylindrical tube sized to match round ductwork. They install directly into an inline run, drawing air in one end and discharging straight through. This makes them the simplest choice for mechanical supply or exhaust through an existing duct path.</p>
+            <p>Corrosive-vapour models with FRP (fibre-reinforced polyester) housings and aluminium or non-sparking impellers are specified for paint booth inline runs, chemical prep rooms, and any environment where the airstream would attack a steel housing. Available in sizes from 6 to 96 inches in diameter.</p>
+            <p><strong>Typical use:</strong> Paint booth supply and exhaust, chemical storage ventilation, utility corridors, process intake runs.</p>
+          </div>
+          <div class="fan-specs">
+            <div class="spec-row"><span class="sk">Blade diameter</span><span class="sv">6″ – 96″</span></div>
+            <div class="spec-row"><span class="sk">Static pressure</span><span class="sv">Up to ~1.5" WG</span></div>
+            <div class="spec-row"><span class="sk">Drive options</span><span class="sv">Belt or direct drive</span></div>
+            <div class="spec-row"><span class="sk">Special build</span><span class="sv">FRP corrosive-vapour rated</span></div>
+            <div class="spec-row"><span class="sk">Hazardous loc.</span><span class="sv">FRP variant available</span></div>
+            <div class="spec-row"><span class="sk">Common fit</span><span class="sv">Paint booths, chemical rooms</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fan-card">
+        <div class="fan-card-head">
+          <div>
+            <h3>Vaneaxial Fans</h3>
+            <div class="fan-sub">Guide-vane equipped higher pressure than tubeaxial, clean air applications</div>
+          </div>
+          <span class="fan-badge">High-Pressure Axial</span>
+        </div>
+        <div class="fan-card-body">
+          <div class="fan-desc">
+            <p>Vaneaxial fans are tubeaxial fans fitted with fixed guide vanes upstream or downstream of the impeller. The vanes convert the rotational energy imparted by the blade into additional static pressure, extending the fan's useful range into longer duct runs and higher-resistance systems than a tubeaxial alone can serve.</p>
+            <p>Because the airstream remains axial and the guide vanes are precision-profiled, vaneaxials operate at higher efficiency than centrifugal fans in medium-pressure clean-air applications. They are limited to relatively clean air; contaminant-laden streams will erode the vanes over time and are better served by centrifugal designs.</p>
+            <p><strong>Typical use:</strong> Long building exhaust ductwork, HVAC ventilation networks, clean-room support air paths, power plant auxiliary buildings.</p>
+          </div>
+          <div class="fan-specs">
+            <div class="spec-row"><span class="sk">Static pressure</span><span class="sv">Up to ~4" WG</span></div>
+            <div class="spec-row"><span class="sk">Airstream</span><span class="sv">Clean air only</span></div>
+            <div class="spec-row"><span class="sk">Efficiency</span><span class="sv">Higher than tubeaxial</span></div>
+            <div class="spec-row"><span class="sk">Drive options</span><span class="sv">Belt or direct drive</span></div>
+            <div class="spec-row"><span class="sk">Hazardous loc.</span><span class="sv">Not standard</span></div>
+            <div class="spec-row"><span class="sk">Common fit</span><span class="sv">HVAC networks, long runs</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fan-card">
+        <div class="fan-card-head">
+          <div>
+            <h3>Propeller / Axial Wall Fans</h3>
+            <div class="fan-sub">Wall-mount &amp; ceiling-mount 16″ to 42″ blade diameter, belt and direct drive</div>
+          </div>
+          <span class="fan-badge">High-Volume Circulation</span>
+        </div>
+        <div class="fan-card-body">
+          <div class="fan-desc">
+            <p>Propeller fans move the largest volumes of air at the lowest cost and energy input but only in free-air or very low static pressure conditions (under 0.5″ WG). The moment significant ductwork or resistance is introduced, their performance collapses and a centrifugal fan must be substituted. For open plant floors, loading docks, and wide warehouse bays they are the most cost-effective choice available.</p>
+            <p>Belt-drive models allow the motor to be isolated from the airstream and the drive ratio to be adjusted for varying speed requirements. Direct-drive models are simpler, lower-maintenance, and preferred where space is tight. Blade diameters from 16 to 42 inches with documented outputs from 1,500 to over 12,000 CFM.</p>
+            <p><strong>Typical use:</strong> Warehouse ambient cooling, production floor air circulation, dock door comfort ventilation, general building exhaust.</p>
+          </div>
+          <div class="fan-specs">
+            <div class="spec-row"><span class="sk">Airflow range</span><span class="sv">1,500 – 12,000+ CFM</span></div>
+            <div class="spec-row"><span class="sk">Blade diameter</span><span class="sv">16″ – 42″</span></div>
+            <div class="spec-row"><span class="sk">Max static pressure</span><span class="sv">Under 0.5" WG</span></div>
+            <div class="spec-row"><span class="sk">Mount options</span><span class="sv">Wall, ceiling, I-beam</span></div>
+            <div class="spec-row"><span class="sk">Hazardous loc.</span><span class="sv">Available</span></div>
+            <div class="spec-row"><span class="sk">Common fit</span><span class="sv">Warehouses, production floors</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fan-card">
+        <div class="fan-card-head">
+          <div>
+            <h3>Roof Exhaust Fans</h3>
+            <div class="fan-sub">Downblast centrifugal &amp; axial standard roof curb mount, AMCA 211 licensed</div>
+          </div>
+          <span class="fan-badge">Building Discharge</span>
+        </div>
+        <div class="fan-card-body">
+          <div class="fan-desc">
+            <p>Roof exhaust fans are mounted on standard industrial roof curbs and discharge hot air, moisture, fumes, and contaminants upward and away from building occupants. Downblast centrifugal models the most common industrial type, spin the discharge downward and outward, preventing re-entrainment into fresh air intakes at lower levels of the building.</p>
+            <p>Dayton's downblast centrifugal roof ventilators carry AMCA 211 performance certification. Construction is galvanized steel or powder-coated aluminum with weatherproof motor housings. Belt-drive models allow CFM to be field-adjusted by changing sheave sizes without replacing the unit.</p>
+            <p><strong>Typical use:</strong> Factory and plant rooftop exhaust, process building heat relief, food processing steam discharge, industrial kitchen extraction.</p>
+          </div>
+          <div class="fan-specs">
+            <div class="spec-row"><span class="sk">Discharge type</span><span class="sv">Downblast centrifugal / axial</span></div>
+            <div class="spec-row"><span class="sk">AMCA certification</span><span class="sv">Publication 211</span></div>
+            <div class="spec-row"><span class="sk">Mounting</span><span class="sv">Standard roof curb</span></div>
+            <div class="spec-row"><span class="sk">Drive options</span><span class="sv">Belt or direct drive</span></div>
+            <div class="spec-row"><span class="sk">Housing material</span><span class="sv">Galvanized / powder-coat</span></div>
+            <div class="spec-row"><span class="sk">Common fit</span><span class="sv">Plants, process buildings</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fan-card">
+        <div class="fan-card-head">
+          <div>
+            <h3>Explosion-Proof Fans</h3>
+            <div class="fan-sub">Class I Division 1 rated UL listed, spark-resistant construction, NFPA compliant</div>
+          </div>
+          <span class="fan-badge">Hazardous Location</span>
+        </div>
+        <div class="fan-card-body">
+          <div class="fan-desc">
+            <p>Explosion-proof fans are not a separate fan family, they are centrifugal, tubeaxial, propeller, and blower units built to UL-listed Class I, Division 1 hazardous-location standards. The motor is totally enclosed in a spark-arresting cast-iron housing; the impeller is non-sparking aluminium alloy; and all fasteners are tamper-resistant. Together these eliminate every ignition source that a standard fan presents.</p>
+            <p>Required under NEC Article 500 and OSHA 1910.307 wherever flammable vapors (Class I), combustible grain dust (Class II), or ignitable fibers (Class III) can accumulate to hazardous concentrations. Procuring a standard fan for these environments is an OSHA citation, an insurance violation, and a life-safety failure.</p>
+            <p><strong>Typical use:</strong> Paint spray booths, petroleum and solvent storage, grain elevators, chemical process areas, pharmaceutical solvent handling.</p>
+          </div>
+          <div class="fan-specs">
+            <div class="spec-row"><span class="sk">Hazard class</span><span class="sv">Class I Div. 1 (UL)</span></div>
+            <div class="spec-row"><span class="sk">Motor enclosure</span><span class="sv">TEXP cast-iron</span></div>
+            <div class="spec-row"><span class="sk">Impeller material</span><span class="sv">Non-sparking alloy</span></div>
+            <div class="spec-row"><span class="sk">Compliance</span><span class="sv">NFPA, OSHA 1910.307</span></div>
+            <div class="spec-row"><span class="sk">Base types</span><span class="sv">Centrifugal, axial, blower</span></div>
+            <div class="spec-row"><span class="sk">Common fit</span><span class="sv">Chemical, grain, paint</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fan-card">
+        <div class="fan-card-head">
+          <div>
+            <h3>Utility Blowers</h3>
+            <div class="fan-sub">Squirrel-cage, radial blade, and chip blowers process conveying and tight-space duties</div>
+          </div>
+          <span class="fan-badge">Process &amp; Conveying</span>
+        </div>
+        <div class="fan-card-body">
+          <div class="fan-desc">
+            <p>Utility blowers are compact centrifugal units squirrel-cage and radial blade wheel designs built for applications where a standard fan housing will not fit and where the primary goal is pressure generation rather than volume flow. They are the correct choice for pneumatic conveying of granules, chips, and light materials; for chip evacuation from CNC machining centres; and for supplying pressurised air to process enclosures.</p>
+            <p>The compact form factor allows direct coupling to the motor without a separate housing, reducing installation footprint. Radial-blade wheels tolerate chip-laden airstreams that would damage backward-inclined or airfoil centrifugal impellers.</p>
+            <p><strong>Typical use:</strong> CNC chip evacuation, pneumatic conveying of granules and pellets, air amplifier setups, woodworking dust transport, forced-air enclosure pressurisation.</p>
+          </div>
+          <div class="fan-specs">
+            <div class="spec-row"><span class="sk">Wheel types</span><span class="sv">Squirrel-cage, radial, chip</span></div>
+            <div class="spec-row"><span class="sk">Pressure class</span><span class="sv">Medium-high static</span></div>
+            <div class="spec-row"><span class="sk">Drive options</span><span class="sv">Direct or belt couple</span></div>
+            <div class="spec-row"><span class="sk">Air tolerance</span><span class="sv">Chip-laden acceptable</span></div>
+            <div class="spec-row"><span class="sk">Hazardous loc.</span><span class="sv">On request</span></div>
+            <div class="spec-row"><span class="sk">Common fit</span><span class="sv">Machining, conveying, woodwork</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fan-card">
+        <div class="fan-card-head">
+          <div>
+            <h3>Drum, Pedestal &amp; Portable Fans</h3>
+            <div class="fan-sub">Floor-mount and rollable 115 V / 230 V single-phase, spot cooling and temporary ventilation</div>
+          </div>
+          <span class="fan-badge">Portable Spot Cooling</span>
+        </div>
+        <div class="fan-card-body">
+          <div class="fan-desc">
+            <p>Drum fans enclose a large-diameter propeller in a steel ring frame for directed high-velocity spot cooling. Pedestal fans provide adjustable-height general circulation across a work zone. Both are deployed when a fixed installation cannot yet serve an area during construction phases, maintenance shutdowns, seasonal heat peaks, or operational layout changes.</p>
+            <p>These units run on standard single-phase power, require no installation, and can be repositioned by one person. They are not a substitute for engineered fixed ventilation but fill critical gaps in dynamic industrial environments where the air-handling problem moves with the work.</p>
+            <p><strong>Typical use:</strong> Spot cooling at active work cells, drying after wash-downs, temporary ventilation during planned maintenance, seasonal peak supplementation.</p>
+          </div>
+          <div class="fan-specs">
+            <div class="spec-row"><span class="sk">Blade sizes</span><span class="sv">16″ – 30″</span></div>
+            <div class="spec-row"><span class="sk">Power</span><span class="sv">115 V / 230 V single-phase</span></div>
+            <div class="spec-row"><span class="sk">Mobility</span><span class="sv">Floor-mount, rollable</span></div>
+            <div class="spec-row"><span class="sk">Frame</span><span class="sv">Welded steel drum or stand</span></div>
+            <div class="spec-row"><span class="sk">Installation</span><span class="sv">None plug and operate</span></div>
+            <div class="spec-row"><span class="sk">Common fit</span><span class="sv">Maintenance, construction, seasonal</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- AIRFLOW PATH -->
+<div class="section" id="airflow">
+  <div class="section-inner">
+    <div class="section-label">System Design</div>
+    <h2>How Dayton Industrial Fans Support the Air Path</h2>
+    <p class="section-intro">In most industrial facilities the job is not simply to add fans it is to engineer a controlled, balanced path for intake, circulation, pressure management, and exhaust. The same plant may use multiple fan families in different zones to accomplish this.</p>
+
+    <div class="flow-diagram">
+      <div class="flow-box">
+        <div class="flow-step">Stage 1 — Intake</div>
+        <h4>Supply &amp; Fresh Air Entry</h4>
+        <p>Propeller supply fans, tubeaxial units, or louvre-mounted axial fans bring tempered or untreated outside air into the facility to replace exhausted volume and maintain positive pressure against infiltration.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">
+        <div class="flow-step">Stage 2 — Circulation</div>
+        <h4>Zone Mixing &amp; Distribution</h4>
+        <p>Wall-mount propeller fans, HVLS ceiling units, and drum fans break up stratification, mix the air column, and deliver conditioned air to work zones, racking aisles, and process areas where occupants or equipment operate.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">
+        <div class="flow-step">Stage 3 — Exhaust</div>
+        <h4>Discharge &amp; Contaminant Removal</h4>
+        <p>Centrifugal exhaust fans, roof exhaust units, and explosion-proof models remove heat, humidity, process fumes, dust, and contaminated air discharging it clear of occupied zones via roof, wall, or duct discharge points.</p>
+      </div>
+    </div>
+
+    <p style="font-size:.85rem;color:var(--muted);text-align:center;margin-top:8px;">You can install Dayton fans in homes, offices, warehouses, factories, or laboratories, depending on system static pressure, room volume, required air changes per hour, and the location of contaminant sources.</p>
+  </div>
+</div>
+
+<!-- SELECTION PARAMETERS -->
+<div class="section section-alt" id="selection">
+  <div class="section-inner">
+    <div class="section-label">Engineering Selection</div>
+    <h2>What Professionals Evaluate Before Specifying Dayton Industrial Fans</h2>
+    <p class="section-intro">This is where a technically correct specification separates itself from an adequate one. Each parameter below changes the fan family, motor rating, or construction class required.</p>
+
+    <div class="params-grid">
+      <div class="param-item">
+        <div class="param-dot"></div>
+        <div>
+          <strong>Required Airflow (CFM)</strong>
+          <p>Calculate required air changes per hour from room volume and occupancy or process load. Add 10–20% margin for infiltration losses. Under-specifying causes heat build-up, failed exposure compliance, and accelerated motor burnout from continuous overload.</p>
+        </div>
+      </div>
+      <div class="param-item">
+        <div class="param-dot"></div>
+        <div>
+          <strong>System Static Pressure (″ WG)</strong>
+          <p>Every duct metre, 90° bend, filter, damper, and louvre adds resistance. Propeller fans are useless above 0.5″ WG. Centrifugal fans must be selected from AMCA performance curves at the design operating point not at free-air conditions.</p>
+        </div>
+      </div>
+      <div class="param-item">
+        <div class="param-dot"></div>
+        <div>
+          <strong>Duty Cycle &amp; Service Factor</strong>
+          <p>Continuous 24/7 operations require motors rated 1.15 service factor or higher with Class F insulation and bearings rated 50,000+ hours MTBF. Intermittent processes allow lighter specifications but industrial default should always be continuous duty unless confirmed otherwise.</p>
+        </div>
+      </div>
+      <div class="param-item">
+        <div class="param-dot"></div>
+        <div>
+          <strong>Power Supply Voltage &amp; Phase</strong>
+          <p>Dayton fans span 115 V single-phase to 208–230/460 V three-phase. All motors above 1 HP in continuous industrial service should be three-phase. Verify facility supply voltage, phase, and panel ampacity before specifying motor size voltage mismatches destroy motors within hours.</p>
+        </div>
+      </div>
+      <div class="param-item">
+        <div class="param-dot"></div>
+        <div>
+          <strong>Hazardous Location Classification</strong>
+          <p>Under NEC Article 500 and OSHA 1910.307, facilities with flammable gases (Class I), combustible dusts (Class II), or ignitable fibres (Class III) must use explosion-proof fans in affected areas. This is a compliance and life-safety requirement not a specification preference.</p>
+        </div>
+      </div>
+      <div class="param-item">
+        <div class="param-dot"></div>
+        <div>
+          <strong>Environmental &amp; Enclosure Rating</strong>
+          <p>Corrosive vapour streams require FRP housings. Outdoor rooftop installations need weather-resistant coatings and enclosed motor housings. Wash-down environments require sealed bearings and IP54 minimum. Never specify open-drip-proof (ODP) motors in outdoor or wet locations.</p>
+        </div>
+      </div>
+      <div class="param-item">
+        <div class="param-dot"></div>
+        <div>
+          <strong>Airstream Contaminant Profile</strong>
+          <p>Clean air use any family. Dust-laden or abrasive air radial blade centrifugal only. Corrosive vapours FRP tubeaxial or corrosion-resistant centrifugal. Chip-laden or material-conveying air radial blade utility blower. Matching wheel geometry to contamination avoids costly premature impeller erosion.</p>
+        </div>
+      </div>
+      <div class="param-item">
+        <div class="param-dot"></div>
+        <div>
+          <strong>Controls &amp; Variable Speed Integration</strong>
+          <p>Variable frequency drives (VFDs) reduce energy consumption by up to 50% at part load fan power follows the cube of speed, so a 20% speed reduction cuts power consumption by nearly 50%. Thermostatic controls, building management system integration, and differential pressure monitoring all improve long-term value from any Dayton installation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:32px;">
+      <div class="section-label">Certifications &amp; Standards</div>
+      <h2 style="font-size:1.25rem;margin-bottom:8px;">Every Dayton Industrial Fan Ships With</h2>
+      <p style="font-size:.88rem;color:var(--muted);max-width:580px;">Third-party certification from the organisations listed below. Procurement teams can cite these in design documents, safety audits, and regulatory submissions without additional testing.</p>
+      <div class="cert-row">
+        <span class="cert-chip">AMCA 211 Air Performance</span>
+        <span class="cert-chip">AMCA Sound Rated</span>
+        <span class="cert-chip">UL Listed</span>
+        <span class="cert-chip">cUL Listed</span>
+        <span class="cert-chip">CSA Certified</span>
+        <span class="cert-chip">ETL Performance Listed</span>
+        <span class="cert-chip">ISO 9001</span>
+        <span class="cert-chip">OSHA 1910 Compliant</span>
+        <span class="cert-chip">NFPA Hazardous Location</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="margin-bottom:6px;font-weight:700;color:#b8d0e8;font-size:.88rem;">Dayton Industrial Fans Industrial Air Movement Reference</div>
+  <div>© 2026-2039 Reserved</div>
+  <div style="margin-top:8px;">DAYTON USA</a></div>
+</footer>
+
+
+</body></html>
